@@ -14,33 +14,49 @@ def isPrime(n):
 def verifyPrime(num):
     while num < 3 or num > 31 or not isPrime(num):
         print ("Input error. Chosen number should be a prime number between 3 and 31.")
+        num = int(input("Enter another number: "))
+    return num
 
-def verify_exp(e,phiN):
-    while e <= 1 or e > phiN:
+def verify_exp(e,phi):
+    while e <= 1 or e >= phi or math.gcd(e,phi) != 1:
         print ("Input error. Exponent should be greater than 1 and less than phiN.")
-        exponent = int(input("Enter another exponent: "))
+        e = int(input("Enter another exponent: "))
+    print ("Exponent Accepted!\nExponent: "+ str(e))
     return e
 
 def verify_msg(m,n):
-    while 
+    while m < 0 or m >= n:
+        print ("Input error. Message should be greater than or equal to 0 and less than n")
+        m = int(input("Enter another message: "))
+    print ("Message Accepted!\nMessage: " + str(m))
+    return m
     
 
-#ef rsaEncrypt(msg,e,n):
+def rsaEncrypt(p, phi):
+    result = 1
+    d = p * result % phi
+    while d != 1:
+        result += 1
+    return d
 
-    
 
 
+######################## MAIN #########################
 cont = ""
-while cont != "no":
+while cont != "n":
     p_num = int(input("Enter a prime number between 3 and 31: "))
     p_num = verifyPrime(p_num)
     q_num = int(input("Enter another prime number between 3 and 31: "))
     q_num = verifyPrime(q_num)
     print ("P: " + str(p_num))
     print ("Q: " + str(q_num))
+    n = p_num * q_num
     phiN = (p_num - 1) * (q_num - 1)
     exponent = int(input("Enter an exponent that meets the requirement: 1 < exponent < phiN: "))
     exponent = verify_exp(exponent,phiN)
     message = int(input("Enter a message to encrypt that meets the requirement: 0 <= message < n: "))
-    
+    verify_msg(message,n)
+    d = rsaEncrypt(p_num, phiN)
+    print ("Public Key: (" + str(n) + ", " + str(d) + ")")
+    print ("Private Key: (" + str(n) + ", " + str(d) + ")")
     cont = input("Do you want to encrypt another message? (n to stop): ")

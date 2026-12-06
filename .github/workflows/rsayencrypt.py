@@ -31,15 +31,13 @@ def verify_msg(m,n):
     print ("Message Accepted!\nMessage: " + str(m))
     return m
     
-
 def rsaEncrypt(p, phi):
     result = 1
-    d = p * result % phi
+    d = (p * result) % phi
     while d != 1:
         result += 1
-    return d
-
-
+        d = (p * result) % phi
+    return result
 
 ######################## MAIN #########################
 cont = ""
@@ -57,6 +55,10 @@ while cont != "n":
     message = int(input("Enter a message to encrypt that meets the requirement: 0 <= message < n: "))
     verify_msg(message,n)
     d = rsaEncrypt(p_num, phiN)
-    print ("Public Key: (" + str(n) + ", " + str(d) + ")")
+    print ("Public Key: (" + str(n) + ", " + str(exponent) + ")")
     print ("Private Key: (" + str(n) + ", " + str(d) + ")")
+    cipher = (message ** exponent) % n
+    plaintext = (cipher ** d) % n
+    print ("Encrypted Message: " + str(cipher))
+    print ("Decrypted Message: " + str(plaintext))
     cont = input("Do you want to encrypt another message? (n to stop): ")

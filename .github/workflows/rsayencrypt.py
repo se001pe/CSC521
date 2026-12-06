@@ -31,15 +31,15 @@ def verify_msg(m,n):
     print ("Message Accepted!\nMessage: " + str(m))
     return m
     
-def modPower(p, phi):
+def modPower(e, phi):
     result = 1
-    d = (p * result) % phi
+    d = (e * result) % phi
     while d != 1:
         result += 1
-        d = (p * result) % phi
+        d = (e * result) % phi
     return result
 
-def rsaEncrypt(m, e, n):
+def rsaEncrypt(m, e, d, n):
     cipher = (m ** e) % n
     plain = (cipher ** d) % n
     return cipher, plain
@@ -58,10 +58,10 @@ while cont != "n":
     exponent = int(input("Enter an exponent that meets the requirement: 1 < exponent < phiN: "))
     exponent = verify_exp(exponent,phiN)
     message = int(input("Enter a message to encrypt that meets the requirement: 0 <= message < n: "))
-    verify_msg(message,n)
-    d = modPower(p_num, phiN,)
+    message = verify_msg(message,n)
+    d = modPower(exponent, phiN)
     print ("Public Key: (" + str(n) + ", " + str(exponent) + ")")
     print ("Private Key: (" + str(n) + ", " + str(d) + ")")
-    print ("Encrypted Message: " + str(rsaEncrypt(message, exponent,n)[0]))
-    print ("Decrypted Message: " + str(rsaEncrypt(message, exponent,n)[1]))
+    print ("Encrypted Message: " + str(rsaEncrypt(message, exponent,d,n)[0]))
+    print ("Decrypted Message: " + str(rsaEncrypt(message, exponent,d,n)[1]))
     cont = input("Do you want to encrypt another message? (n to stop): ")
